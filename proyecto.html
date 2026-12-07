@@ -2,60 +2,161 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Quiz de Fonología: /ʌ/ vs /ɑː/</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de Fonología</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-
   <div class="contenedor">
-    <h1>Quiz de Fonología: /ʌ/ vs /ɑː/</h1>
+    <h1>Quiz de Fonología</h1>
 
-    <div id="zonaQuiz">
-      <div class="progreso" id="textoProgreso">Pregunta 1 de 15</div>
-      <p class="instruccion">
-        Presiona "Reproducir audio": se leen las dos palabras y al final una tercera. Escucha con atención el sonido vocálico (/ʌ/ o /ɑː/) y selecciona cuál de las dos opciones corresponde a la palabra pronunciada con el fonema correcto.
-      </p>
+    <div class="navegacion-secciones">
+      <button type="button" id="btnIrSeccion1">Sección 1: /ʌ/ vs /ɑː/</button>
+      <button type="button" id="btnIrSeccion2">Sección 2: /iː/ vs /ɪ/</button>
+      <button type="button" id="btnIrSeccion3">Sección 3: Homófonos /ɔː/</button>
+      <button type="button" id="btnIrSeccion4">Sección 4: /uː/ vs /ʊ/</button>
+    </div>
 
-      <button type="button" class="btn-audio" id="btnReproducir">Reproducir audio</button>
-
-      <div class="opciones">
-        <button type="button" class="btn-opcion" id="btnOpcionA">
-          <span class="palabra" id="palabraA">come</span>
-          <span class="fonema" id="ipaA">/kʌm/</span>
-        </button>
-
-        <button type="button" class="btn-opcion" id="btnOpcionB">
-          <span class="palabra" id="palabraB">calm</span>
-          <span class="fonema" id="ipaB">/kɑːm/</span>
-        </button>
+    <section id="seccion1">
+      <h2>Sección 1: /ʌ/ vs /ɑː/</h2>
+      <div id="zonaQuiz">
+        <div class="progreso" id="textoProgreso">Pregunta 1 de 15</div>
+        <p class="instruccion">
+          Presiona "Reproducir audio": escucha con atención el sonido vocálico (/ʌ/ o /ɑː/) y selecciona cuál de las dos opciones corresponde.
+        </p>
+        <button type="button" class="btn-audio" id="btnReproducir">Reproducir audio</button>
+        <div class="opciones">
+          <button type="button" class="btn-opcion" id="btnOpcionA">
+            <span class="palabra" id="palabraA">come</span>
+            <span class="fonema" id="ipaA">/kʌm/</span>
+          </button>
+          <button type="button" class="btn-opcion" id="btnOpcionB">
+            <span class="palabra" id="palabraB">calm</span>
+            <span class="fonema" id="ipaB">/kɑːm/</span>
+          </button>
+        </div>
+        <div class="mensaje" id="mensajeResultado"></div>
+        <button type="button" id="btnSiguiente" class="oculto">Siguiente</button>
       </div>
+      <div id="zonaFinal" class="oculto">
+        <h2>Resultados finales</h2>
+        <p id="puntajeFinal"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Par</th>
+              <th>Correcta</th>
+              <th>Tu respuesta</th>
+            </tr>
+          </thead>
+          <tbody id="tablaResultados"></tbody>
+        </table>
+        <br>
+        <button type="button" id="btnReiniciar">Volver a intentar</button>
+      </div>
+    </section>
 
-      <div class="mensaje" id="mensajeResultado"></div>
+    <section id="seccion2" class="oculto">
+      <h2>Sección 2: /iː/ vs /ɪ/</h2>
+      <div id="zonaQuiz2">
+        <div class="progreso" id="textoProgreso2">Pregunta 1 de 15</div>
+        <p class="instruccion">
+          Presiona "Reproducir audio": escucha la secuencia de palabras y selecciona cuál de las dos opciones (/iː/ o /ɪ/) es la correcta.
+        </p>
+        <button type="button" class="btn-audio" id="btnReproducir2">Reproducir audio</button>
+        <div class="opciones">
+          <button type="button" class="btn-opcion" id="btnOpcionA2">
+            <span class="palabra" id="palabraA2">sheep</span>
+            <span class="fonema" id="ipaA2">/ʃiːp/</span>
+          </button>
+          <button type="button" class="btn-opcion" id="btnOpcionB2">
+            <span class="palabra" id="palabraB2">ship</span>
+            <span class="fonema" id="ipaB2">/ʃɪp/</span>
+          </button>
+        </div>
+        <div class="mensaje" id="mensajeResultado2"></div>
+        <button type="button" id="btnSiguiente2" class="oculto">Siguiente</button>
+      </div>
+      <div id="zonaFinal2" class="oculto">
+        <h2>Resultados finales</h2>
+        <p id="puntajeFinal2"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Par</th>
+              <th>Correcta</th>
+              <th>Tu respuesta</th>
+            </tr>
+          </thead>
+          <tbody id="tablaResultados2"></tbody>
+        </table>
+        <br>
+        <button type="button" id="btnReiniciar2">Volver a intentar</button>
+      </div>
+    </section>
 
-      <button type="button" id="btnSiguiente" class="oculto">Siguiente</button>
-    </div>
+    <section id="seccion3" class="oculto">
+      <h2>Sección 3: Homófonos con /ɔː/</h2>
+      <p class="instruccion">
+        Escribe al lado de cada palabra un homófono con el sonido /ɔː/ y al terminar presiona "Calificar sección".
+      </p>
+      <div id="listaHomofonos" class="lista-homofonos"></div>
+      <div class="acciones-homofonos">
+        <button type="button" id="btnCalificarSec3">Calificar sección</button>
+        <button type="button" id="btnReiniciarSec3">Limpiar respuestas</button>
+      </div>
+      <div class="mensaje" id="mensajeSec3"></div>
+    </section>
 
-    <div id="zonaFinal" class="oculto">
-      <h2>Resultados finales</h2>
-      <p id="puntajeFinal"></p>
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Par</th>
-            <th>Correcta</th>
-            <th>Tu respuesta</th>
-          </tr>
-        </thead>
-        <tbody id="tablaResultados"></tbody>
-      </table>
-      <br>
-      <button type="button" id="btnReiniciar">Volver a intentar</button>
-    </div>
+    <section id="seccion4" class="oculto">
+      <h2>Sección 4: /uː/ vs /ʊ/</h2>
+      <div id="zonaQuiz4">
+        <div class="progreso" id="textoProgreso4">Pregunta 1 de 10</div>
+        <p class="instruccion">
+          Presiona "Reproducir audio" y elige la palabra (/uː/ o /ʊ/) que corresponda.
+        </p>
+        <button type="button" class="btn-audio" id="btnReproducir4">Reproducir audio</button>
+        <div class="opciones">
+          <button type="button" class="btn-opcion" id="btnOpcionA4">
+            <span class="palabra" id="palabraA4">fool</span>
+            <span class="fonema" id="ipaA4">/fuːl/</span>
+          </button>
+          <button type="button" class="btn-opcion" id="btnOpcionB4">
+            <span class="palabra" id="palabraB4">full</span>
+            <span class="fonema" id="ipaB4">/fʊl/</span>
+          </button>
+        </div>
+        <div class="mensaje" id="mensajeResultado4"></div>
+        <button type="button" id="btnSiguiente4" class="oculto">Siguiente</button>
+      </div>
+      <div id="zonaFinal4" class="oculto">
+        <h2>Resultados finales</h2>
+        <p id="puntajeFinal4"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Par</th>
+              <th>Correcta</th>
+              <th>Tu respuesta</th>
+            </tr>
+          </thead>
+          <tbody id="tablaResultados4"></tbody>
+        </table>
+        <br>
+        <button type="button" id="btnReiniciar4">Volver a intentar</button>
+      </div>
+    </section>
+
+    <footer class="creditos">
+      Realizado por: Christopher Bacilio, Esmeralda May, Alessandra bernabe y Joana tut.
+    </footer>
   </div>
 
   <audio id="reproductor" src="audioesme.mp3" preload="auto"></audio>
+  <audio id="reproductor2" src="joanaaudio.mp3" preload="auto"></audio>
   <script src="script.js"></script>
-
 </body>
 </html>
