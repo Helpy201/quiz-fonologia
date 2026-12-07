@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz de Fonología: /ʌ/ vs /ɑː/</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <div class="contenedor">
+    <h1>Quiz de Fonología: /ʌ/ vs /ɑː/</h1>
+
+    <div id="zonaQuiz">
+      <div class="progreso" id="textoProgreso">Pregunta 1 de 15</div>
+      <p class="instruccion">
+        Presiona "Reproducir audio": se leen las dos palabras y al final una tercera. Escucha con atención el sonido vocálico (/ʌ/ o /ɑː/) y selecciona cuál de las dos opciones corresponde a la palabra pronunciada con el fonema correcto.
+      </p>
+
+      <button type="button" class="btn-audio" id="btnReproducir">Reproducir audio</button>
+
+      <div class="opciones">
+        <button type="button" class="btn-opcion" id="btnOpcionA">
+          <span class="palabra" id="palabraA">come</span>
+          <span class="fonema" id="ipaA">/kʌm/</span>
+        </button>
+
+        <button type="button" class="btn-opcion" id="btnOpcionB">
+          <span class="palabra" id="palabraB">calm</span>
+          <span class="fonema" id="ipaB">/kɑːm/</span>
+        </button>
+      </div>
+
+      <div class="mensaje" id="mensajeResultado"></div>
+
+      <button type="button" id="btnSiguiente" class="oculto">Siguiente</button>
+    </div>
+
+    <div id="zonaFinal" class="oculto">
+      <h2>Resultados finales</h2>
+      <p id="puntajeFinal"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Par</th>
+            <th>Correcta</th>
+            <th>Tu respuesta</th>
+          </tr>
+        </thead>
+        <tbody id="tablaResultados"></tbody>
+      </table>
+      <br>
+      <button type="button" id="btnReiniciar">Volver a intentar</button>
+    </div>
+  </div>
+
+  <audio id="reproductor" src="audioesme.mp3" preload="auto"></audio>
+  <script src="script.js"></script>
+
+</body>
+</html>
